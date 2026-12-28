@@ -149,7 +149,7 @@ test('reservation ledger is complete, pinned, and rejects duplicate or malformed
     { ...parseLayerStateTokenReservations(reservationRows) },
     { ...LAYER_STATE_TOKEN_RESERVATIONS },
   );
-  assert.equal(Object.keys(LAYER_STATE_TOKEN_RESERVATIONS).length, 40);
+  assert.equal(Object.keys(LAYER_STATE_TOKEN_RESERVATIONS).length, 41);
   assert.deepEqual(
     { ...LAYER_STATE_TOKEN_RESERVATIONS },
     {
@@ -166,6 +166,7 @@ test('reservation ledger is complete, pinned, and rejects duplicate or malformed
       shipwrecks: '01',
       rail: '02',
       'us-tfr': '03',
+      'meshtastic-mesh': '04',
     },
   );
   assert.throws(
@@ -191,9 +192,9 @@ test('reservation ledger is complete, pinned, and rejects duplicate or malformed
     /Duplicate layer-state token reservation/,
   );
   assert.equal(
-    parseLayerStateTokenReservations([...reservationRows, ['future', '04']])
+    parseLayerStateTokenReservations([...reservationRows, ['future', '05']])
       .future,
-    '04',
+    '05',
   );
   assert.throws(
     () =>
@@ -314,7 +315,7 @@ test('PR B manually replaces provisional 9 with 00 after PR A publishes 9', () =
       );
       const corrected = runCheck();
       assert.equal(corrected.status, 0, corrected.stderr);
-      assert.match(corrected.stdout, /36 published, 1 new/);
+      assert.match(corrected.stdout, /37 published, 1 new/);
     },
   );
 });
@@ -412,7 +413,7 @@ test('an isolated valid two-character fixture round-trips an l field beyond the 
     const params = new URLSearchParams([['v', '2']]);
     codec.encodeLayerStateParams(params, state);
     assert.ok(params.get('l').length > 64, 'fixture must cross the old cap');
-    assert.equal(params.get('l').length, 81);
+    assert.equal(params.get('l').length, 84);
     const restored = codec.decodeLayerStateParams(params);
     assert.deepEqual(restored?.enabledLayerIds, expectedLayerIds);
     assert.deepEqual(restored?.options, state.options);
@@ -424,19 +425,19 @@ test('an isolated valid two-character fixture round-trips an l field beyond the 
 test('checker reads a complete future base ledger and rejects retired-token reuse', () => {
   withPublishedBase(
     {
-      rows: [...reservationRows, ['retired-layer', '04']],
+      rows: [...reservationRows, ['retired-layer', '05']],
       source:
-        'export const LAYER_STATE_TOKEN_RESERVATIONS = Object.freeze({ ["retired-layer"]: "04" });\n',
+        'export const LAYER_STATE_TOKEN_RESERVATIONS = Object.freeze({ ["retired-layer"]: "05" });\n',
     },
     (cwd) => {
       const published = readPublishedLayerStateReservations('HEAD', cwd);
-      assert.equal(Object.keys(published).length, 41);
-      assert.equal(published['retired-layer'], '04');
+      assert.equal(Object.keys(published).length, 42);
+      assert.equal(published['retired-layer'], '05');
       assert.throws(
         () =>
           validateLayerStateAllocations(published, {
             ...LAYER_STATE_TOKEN_RESERVATIONS,
-            newcomer: '04',
+            newcomer: '05',
           }),
         /changed or removed/,
       );

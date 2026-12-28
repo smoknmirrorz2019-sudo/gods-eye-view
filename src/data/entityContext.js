@@ -195,6 +195,11 @@ const KINDS = Object.freeze({
     // Deaths lead, as on its map card.
     headline: ['casualties', 'depthM'],
   },
+  'meshtastic-mesh': {
+    kind: msg('mesh node'),
+    icon: 'radar',
+    headline: ['status', 'snr'],
+  },
   // A placemark of an S2 GhostMaps map; its map and category read as facts.
   's2-ghostmaps': { kind: msg('report'), icon: 'flag' },
   // A sampled cell of the GNSS Integrity layer: its low-accuracy score and

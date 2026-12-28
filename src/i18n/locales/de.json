@@ -5582,5 +5582,31 @@
   "{count} FAA notices not fully shown on the map": {
     "one": "{count} FAA-Meldung nicht vollständig auf der Karte",
     "other": "{count} FAA-Meldungen nicht vollständig auf der Karte"
-  }
+  },
+  "Meshtastic JSON endpoint URL, polled every 60 s. Leave empty to stop.": "Meshtastic-JSON-Endpunkt-URL, alle 60 s abgefragt. Leer lassen zum Beenden.",
+  "Sample mesh (fictional)": "Beispielnetz (fiktiv)",
+  "File: {name}": "Datei: {name}",
+  "Endpoint: {host}": "Endpunkt: {host}",
+  "Endpoint URL…": "Endpunkt-URL…",
+  "Sample": "Beispiel",
+  "Links: {count}": "Verbindungen: {count}",
+  "Community Meshtastic LoRa nodes. Links are estimated from distance and coloured by the weaker SNR. Nodes only: never publish home addresses.": "Meshtastic-LoRa-Knoten der Community. Verbindungen sind aus der Entfernung geschätzt und nach dem schwächeren SNR eingefärbt. Nur Knoten: niemals Wohnadressen veröffentlichen.",
+  "Online": "Online",
+  "Deployed": "Installiert",
+  "Offline": "Offline",
+  "Planned": "Geplant",
+  "Mesh node": "Mesh-Knoten",
+  "Status: {value}": "Status: {value}",
+  "Node ID: {value}": "Knoten-ID: {value}",
+  "Hardware: {value}": "Hardware: {value}",
+  "Cluster: {value}": "Gruppe: {value}",
+  "SNR: {value} dB": "SNR: {value} dB",
+  "Antenna height: {value} m": "Antennenhöhe: {value} m",
+  "Last seen: {value}": "Zuletzt gesehen: {value}",
+  "Position: {lat}, {lon}": "Position: {lat}, {lon}",
+  "mesh node": "Mesh-Knoten",
+  "Meshtastic Mesh": "Meshtastic Mesh",
+  "Could not read that file": "Datei konnte nicht gelesen werden",
+  "Not an http(s) URL": "Keine http(s)-URL",
+  "Mesh endpoint unavailable": "Mesh-Endpunkt nicht erreichbar"
 }

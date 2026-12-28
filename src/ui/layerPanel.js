@@ -159,6 +159,7 @@ const PANEL_GROUPS = [
       'local-datacenters',
       'telegeography-submarine-cables',
       'local-dams',
+      'meshtastic-mesh',
       'sea-marks',
       'ski-pistes',
     ],

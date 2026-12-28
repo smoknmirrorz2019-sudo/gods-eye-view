@@ -76,6 +76,7 @@ export const LAYER_PROTOCOL_CODES = Object.freeze({
   's2-ghostmaps': 'S2',
   news: 'NEWS',
   shipwrecks: 'WRECKS',
+  'meshtastic-mesh': 'MESH',
   directions: 'ROUTE',
   'alpr-cameras': 'ALPR',
   'street-level': 'STVIEW',

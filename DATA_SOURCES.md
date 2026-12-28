@@ -202,6 +202,10 @@ How to read this:
 
 The optional Local ADS-B layer and the broadcast-FM receiver use radio you receive yourself: an RTL-SDR or HackRF One opened in the browser through WebUSB, or the `aircraft.json` of a decoder you run on your own machine or network (`LOCAL_RECEIVER_FEEDS`). Radio samples, audio and the optional receiver location stay in the browser. Decoder feeds are read by your local GEV server and relayed only to your browser, with about a second of in-memory caching. When you select a local aircraft, its ICAO address (and an airline-style callsign) is looked up, and aircraft that qualify for a 3D model are looked up by ICAO address, through the same adsbdb proxy the public flight layers use; your server caches those answers on disk and treats them as fresh for 24 hours. Received radio data is not stored or redistributed. ADS-B is an unauthenticated public broadcast and may be incomplete, delayed, spoofed or decoded in error; it is not suitable for navigation or operational use.
 
+### Meshtastic Mesh (your own file or endpoint)
+
+The Meshtastic Mesh layer has no built-in data source and needs no key. It shows a JSON or GeoJSON nodes file you load (read in the browser, never uploaded) or an MQTT-to-JSON / meshmap-style endpoint you enter, which the page fetches directly every 60 seconds while the layer is on; the endpoint's own terms apply, and it must allow cross-origin reads. The bundled sample (`src/layers/meshtastic/sampleNodes.js`, copied to `docs/meshtastic-sample.mesh.json`) is twelve fictional nodes at approximate public places in Milwaukee, written for this project (MIT, like the code). Nodes only: no owner or person data is read. Do not publish files that place nodes at home addresses. Meshtastic® is a registered trademark of Meshtastic LLC; the layer is not affiliated with the Meshtastic project. See [docs/meshtastic-layer.md](docs/meshtastic-layer.md).
+
 ### Worldwide count tiles
 
 Context's "Worldwide, last known" tiles read provider caches through

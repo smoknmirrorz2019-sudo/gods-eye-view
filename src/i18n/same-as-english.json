@@ -70,7 +70,9 @@
     "▲ {frp} MW",
     "{n} MW",
     "HUD",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh",
+    "SNR: {value} dB"
   ],
   "de": [
     "1 min/s",
@@ -352,7 +354,14 @@
     "{h} h {m} min",
     "{n} min",
     "{n} ac",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh",
+    "Online",
+    "Offline",
+    "Status: {value}",
+    "Hardware: {value}",
+    "SNR: {value} dB",
+    "Position: {lat}, {lon}"
   ],
   "es": [
     "1 min/s",
@@ -579,7 +588,11 @@
     "Visible",
     "Visual",
     "{n} ac",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh",
+    "Endpoint: {host}",
+    "Hardware: {value}",
+    "SNR: {value} dB"
   ],
   "fr": [
     "1 min/s",
@@ -889,7 +902,8 @@
     "HUD",
     "Guide",
     "Style",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh"
   ],
   "it": [
     "1 min/s",
@@ -1175,7 +1189,14 @@
     "REPLAY",
     "HUD",
     "{n} ac",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh",
+    "File: {name}",
+    "Endpoint: {host}",
+    "Online",
+    "Offline",
+    "Hardware: {value}",
+    "SNR: {value} dB"
   ],
   "ja": [
     "1090 MHz",
@@ -1285,7 +1306,8 @@
     "Wikidata",
     "Wikipedia",
     "HUD",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh"
   ],
   "pt": [
     "1 min/s",
@@ -1519,7 +1541,12 @@
     "Status",
     "HUD",
     "{n} ac",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh",
+    "Endpoint: {host}",
+    "Status: {value}",
+    "Hardware: {value}",
+    "SNR: {value} dB"
   ],
   "ru": [
     "1900–1945",
@@ -1579,7 +1606,8 @@
     "{time} UTC",
     "{utc} UTC",
     "KEYHOLE",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh"
   ],
   "sv": [
     "1 min/s",
@@ -1803,7 +1831,13 @@
     "{name} − {km} km",
     "polygon",
     "{time} UTC",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh",
+    "Online",
+    "Offline",
+    "Status: {value}",
+    "SNR: {value} dB",
+    "Position: {lat}, {lon}"
   ],
   "uk": [
     "1900–1945",
@@ -1856,7 +1890,8 @@
     "{region}, {country}",
     "{time} UTC",
     "{utc} UTC",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -1961,7 +1996,8 @@
     "{value} km²",
     "km²",
     "{n} mm",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh"
   ],
   "zh-Hant": [
     "1090 MHz",
@@ -2066,7 +2102,8 @@
     "{value} km²",
     "km²",
     "{n} mm",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh"
   ],
   "he": [
     "1090 MHz",
@@ -2193,6 +2230,8 @@
     "ΔN",
     "≥ {value} MW",
     "▲ {frp} MW",
-    "{area} · {span}"
+    "{area} · {span}",
+    "Meshtastic Mesh",
+    "SNR: {value} dB"
   ]
 }

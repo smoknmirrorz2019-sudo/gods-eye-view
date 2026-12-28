@@ -25,6 +25,7 @@ import { createApplicationAirQuality } from './layers/airQuality.js';
 import { createApplicationFirePerimeters } from './layers/perimeters.js';
 import { createApplicationGhostMaps } from './layers/ghostMaps.js';
 import { createApplicationShipwrecks } from './layers/shipwrecks.js';
+import { createApplicationMeshtastic } from './layers/meshtastic.js';
 import { createApplicationDroneAirspace } from './layers/droneAirspace.js';
 import { createApplicationUsTfr } from './layers/usTfr.js';
 import { createNewsLayer } from '../layers/news/index.js';
@@ -180,6 +181,8 @@ export function composeApplicationCatalog({
         }),
         createApplicationGhostMaps({ source: sources['s2-ghostmaps'] }),
         createApplicationShipwrecks({ source: sources.shipwrecks }),
+        // Keyless: the person's own file or endpoint, else a bundled sample.
+        createApplicationMeshtastic(),
         createApplicationDroneAirspace({
           source: sources['drone-airspace'],
         }),

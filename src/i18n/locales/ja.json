@@ -5394,5 +5394,31 @@
   "Heights in force": "有効な高度",
   "{count} FAA notices not fully shown on the map": {
     "other": "{count} 件のFAA通知は地図に完全には表示されていません"
-  }
+  },
+  "Meshtastic JSON endpoint URL, polled every 60 s. Leave empty to stop.": "Meshtastic JSON エンドポイントの URL（60 秒ごとに取得）。空欄で停止します。",
+  "Sample mesh (fictional)": "サンプルメッシュ（架空）",
+  "File: {name}": "ファイル：{name}",
+  "Endpoint: {host}": "エンドポイント：{host}",
+  "Endpoint URL…": "エンドポイント URL…",
+  "Sample": "サンプル",
+  "Links: {count}": "リンク：{count}",
+  "Community Meshtastic LoRa nodes. Links are estimated from distance and coloured by the weaker SNR. Nodes only: never publish home addresses.": "コミュニティの Meshtastic LoRa ノード。リンクは距離から推定し、弱い方の SNR で色分けしています。ノードのみ：自宅の住所は絶対に公開しないでください。",
+  "Online": "オンライン",
+  "Deployed": "設置済み",
+  "Offline": "オフライン",
+  "Planned": "計画中",
+  "Mesh node": "メッシュノード",
+  "Status: {value}": "状態：{value}",
+  "Node ID: {value}": "ノード ID：{value}",
+  "Hardware: {value}": "ハードウェア：{value}",
+  "Cluster: {value}": "クラスター：{value}",
+  "SNR: {value} dB": "SNR：{value} dB",
+  "Antenna height: {value} m": "アンテナ高：{value} m",
+  "Last seen: {value}": "最終確認：{value}",
+  "Position: {lat}, {lon}": "位置：{lat}, {lon}",
+  "mesh node": "メッシュノード",
+  "Meshtastic Mesh": "Meshtastic Mesh",
+  "Could not read that file": "ファイルを読み込めませんでした",
+  "Not an http(s) URL": "http(s) の URL ではありません",
+  "Mesh endpoint unavailable": "メッシュのエンドポイントに接続できません"
 }

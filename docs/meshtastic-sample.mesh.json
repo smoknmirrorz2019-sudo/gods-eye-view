@@ -1,0 +1,222 @@
+{
+  "type": "FeatureCollection",
+  "name": "SMZ sample mesh (fictional) · Near South Side, Milwaukee",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9236, 43.0036]
+      },
+      "properties": {
+        "id": "!smz0001",
+        "short_name": "KOSC",
+        "long_name": "Kosciuszko Park relay",
+        "hardware": "RAK4631",
+        "cluster": "Lincoln Village",
+        "status": "online",
+        "altitude_m": 12,
+        "snr": 7.5,
+        "last_seen": "2026-12-28T16:40:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9186, 43.0031]
+      },
+      "properties": {
+        "id": "!smz0002",
+        "short_name": "LN6",
+        "long_name": "Lincoln Ave & 6th St",
+        "hardware": "STATION_G2",
+        "cluster": "Lincoln Village",
+        "status": "online",
+        "altitude_m": 18,
+        "snr": 9.25,
+        "last_seen": "2026-12-28T16:42:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9312, 43.0041]
+      },
+      "properties": {
+        "id": "!smz0003",
+        "short_name": "FHLB",
+        "long_name": "Forest Home corner",
+        "hardware": "HELTEC_V3",
+        "cluster": "Lincoln Village",
+        "status": "deployed",
+        "altitude_m": 6,
+        "snr": 2.5,
+        "last_seen": "2026-12-28T14:05:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9238, 43.0233]
+      },
+      "properties": {
+        "id": "!smz0004",
+        "short_name": "WSQP",
+        "long_name": "Walker Square Park",
+        "hardware": "T_BEAM",
+        "cluster": "Walker Square",
+        "status": "online",
+        "altitude_m": 8,
+        "snr": 4,
+        "last_seen": "2026-12-28T16:39:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9338, 43.0242]
+      },
+      "properties": {
+        "id": "!smz0005",
+        "short_name": "CHVZ",
+        "long_name": "Chavez Dr plaza",
+        "hardware": "RAK4631",
+        "cluster": "Walker Square",
+        "status": "online",
+        "altitude_m": 10,
+        "snr": -2.75,
+        "last_seen": "2026-12-28T16:31:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9228, 43.0124]
+      },
+      "properties": {
+        "id": "!smz0006",
+        "short_name": "MTCH",
+        "long_name": "Historic Mitchell St",
+        "hardware": "STATION_G2",
+        "cluster": "Mitchell Street",
+        "status": "online",
+        "altitude_m": 15,
+        "snr": 6,
+        "last_seen": "2026-12-28T16:44:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9268, 43.0126]
+      },
+      "properties": {
+        "id": "!smz0007",
+        "short_name": "MODJ",
+        "long_name": "Mitchell St west",
+        "hardware": "T_ECHO",
+        "cluster": "Mitchell Street",
+        "status": "deployed",
+        "altitude_m": 4,
+        "snr": 1,
+        "last_seen": "2026-12-28T12:10:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9101, 43.0131]
+      },
+      "properties": {
+        "id": "!smz0008",
+        "short_name": "KKRV",
+        "long_name": "KK River trail",
+        "hardware": "HELTEC_V3",
+        "cluster": "Harbor",
+        "status": "offline",
+        "altitude_m": 3,
+        "snr": -9.5,
+        "last_seen": "2026-12-20T22:15:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9139, 43.0187]
+      },
+      "properties": {
+        "id": "!smz0009",
+        "short_name": "CLCK",
+        "long_name": "Clock Tower view",
+        "hardware": "RAK4631",
+        "cluster": "Walker’s Point",
+        "status": "online",
+        "altitude_m": 20,
+        "snr": 8,
+        "last_seen": "2026-12-28T16:45:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9351, 42.9937]
+      },
+      "properties": {
+        "id": "!smz0010",
+        "short_name": "PLSK",
+        "long_name": "Pulaski Park",
+        "hardware": "T_BEAM",
+        "cluster": "Lincoln Village",
+        "status": "planned",
+        "altitude_m": null,
+        "snr": null,
+        "last_seen": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9021, 43.0006]
+      },
+      "properties": {
+        "id": "!smz0011",
+        "short_name": "HMBT",
+        "long_name": "Humboldt Park",
+        "hardware": "STATION_G2",
+        "cluster": "Bay View",
+        "status": "planned",
+        "altitude_m": null,
+        "snr": null,
+        "last_seen": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9257, 43.0247]
+      },
+      "properties": {
+        "id": "!smz0012",
+        "short_name": "NATL",
+        "long_name": "National Ave & 10th",
+        "hardware": "HELTEC_V3",
+        "cluster": "Walker Square",
+        "status": "offline",
+        "altitude_m": 5,
+        "snr": -12,
+        "last_seen": "2026-12-27T03:20:00Z"
+      }
+    }
+  ]
+}

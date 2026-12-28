@@ -5394,5 +5394,31 @@
   "Heights in force": "生效高度",
   "{count} FAA notices not fully shown on the map": {
     "other": "{count} 條 FAA 通告未在地圖上完整顯示"
-  }
+  },
+  "Meshtastic JSON endpoint URL, polled every 60 s. Leave empty to stop.": "Meshtastic JSON 端點 URL，每 60 秒輪詢一次。留空即停止。",
+  "Sample mesh (fictional)": "示例網絡（虛構）",
+  "File: {name}": "文件：{name}",
+  "Endpoint: {host}": "端點：{host}",
+  "Endpoint URL…": "端點 URL…",
+  "Sample": "示例",
+  "Links: {count}": "鏈路：{count}",
+  "Community Meshtastic LoRa nodes. Links are estimated from distance and coloured by the weaker SNR. Nodes only: never publish home addresses.": "社區 Meshtastic LoRa 節點。鏈路按距離估算，並按較弱一端的 SNR 著色。僅顯示節點：切勿公開住宅地址。",
+  "Online": "在線",
+  "Deployed": "已部署",
+  "Offline": "離線",
+  "Planned": "計劃中",
+  "Mesh node": "網狀節點",
+  "Status: {value}": "狀態：{value}",
+  "Node ID: {value}": "節點 ID：{value}",
+  "Hardware: {value}": "硬件：{value}",
+  "Cluster: {value}": "分組：{value}",
+  "SNR: {value} dB": "SNR：{value} dB",
+  "Antenna height: {value} m": "天線高度：{value} 米",
+  "Last seen: {value}": "最後在線：{value}",
+  "Position: {lat}, {lon}": "位置：{lat}, {lon}",
+  "mesh node": "網狀節點",
+  "Meshtastic Mesh": "Meshtastic Mesh",
+  "Could not read that file": "無法讀取該文件",
+  "Not an http(s) URL": "不是 http(s) URL",
+  "Mesh endpoint unavailable": "網狀網絡端點不可用"
 }

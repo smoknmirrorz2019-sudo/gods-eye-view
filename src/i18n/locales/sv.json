@@ -5582,5 +5582,31 @@
   "{count} FAA notices not fully shown on the map": {
     "one": "{count} FAA-meddelande visas inte helt på kartan",
     "other": "{count} FAA-meddelanden visas inte helt på kartan"
-  }
+  },
+  "Meshtastic JSON endpoint URL, polled every 60 s. Leave empty to stop.": "URL till Meshtastic-JSON-slutpunkt, hämtas var 60:e sekund. Lämna tom för att sluta.",
+  "Sample mesh (fictional)": "Exempelnät (påhittat)",
+  "File: {name}": "Fil: {name}",
+  "Endpoint: {host}": "Slutpunkt: {host}",
+  "Endpoint URL…": "Slutpunkts-URL…",
+  "Sample": "Exempel",
+  "Links: {count}": "Länkar: {count}",
+  "Community Meshtastic LoRa nodes. Links are estimated from distance and coloured by the weaker SNR. Nodes only: never publish home addresses.": "Meshtastic-LoRa-noder från gemenskapen. Länkar uppskattas utifrån avstånd och färgas efter det svagare SNR-värdet. Endast noder: publicera aldrig hemadresser.",
+  "Online": "Online",
+  "Deployed": "Installerad",
+  "Offline": "Offline",
+  "Planned": "Planerad",
+  "Mesh node": "Mesh-nod",
+  "Status: {value}": "Status: {value}",
+  "Node ID: {value}": "Nod-ID: {value}",
+  "Hardware: {value}": "Hårdvara: {value}",
+  "Cluster: {value}": "Grupp: {value}",
+  "SNR: {value} dB": "SNR: {value} dB",
+  "Antenna height: {value} m": "Antennhöjd: {value} m",
+  "Last seen: {value}": "Senast sedd: {value}",
+  "Position: {lat}, {lon}": "Position: {lat}, {lon}",
+  "mesh node": "mesh-nod",
+  "Meshtastic Mesh": "Meshtastic Mesh",
+  "Could not read that file": "Kunde inte läsa filen",
+  "Not an http(s) URL": "Inte en http(s)-URL",
+  "Mesh endpoint unavailable": "Mesh-slutpunkten är inte tillgänglig"
 }
