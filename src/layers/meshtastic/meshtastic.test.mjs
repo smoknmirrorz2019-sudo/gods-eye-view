@@ -456,3 +456,81 @@ test('World live: dense points, detail off above the limit, polite polling, last
   ]);
   layer.destroy();
 });
+
+test('World live: clicking a dense node opens its card, also from a near miss', async () => {
+  const { bindFakeDraw } = await import('../../testSupport/fakeDrawPort.mjs');
+  const { createMeshtasticLayer } = await import('./index.js');
+  const picking = await import('../../data/pickRegistry.js');
+  // Past the detail limit, so every node is a plain point.
+  const big = {};
+  let n = 1;
+  for (let copy = 0; copy < 12; copy++)
+    for (const node of Object.values(MESHMAP_FIXTURE))
+      big[String(0x92540000 + n++)] = {
+        ...node,
+        latitude: node.latitude + copy * 2_000_000,
+      };
+  let onClick = null;
+  const cards = [];
+  const viewer = {};
+  const { draw } = bindFakeDraw(viewer);
+  const layer = createMeshtasticLayer({
+    overlayHost: {
+      setEntries: (source, entries) => {
+        if (source === 'meshtastic-card') cards.push(entries);
+      },
+      setVisible() {},
+    },
+    picking,
+    pointer: { isPointerFree: () => true },
+    input: () => ({
+      onClick: (fn) => {
+        onClick = fn;
+        return () => (onClick = null);
+      },
+    }),
+    now: () => MESHMAP_NOW,
+    endpointSource: createMeshtasticEndpointSource({
+      now: () => MESHMAP_NOW,
+      fetchImpl: async () => new Response(JSON.stringify(big), { status: 200 }),
+    }),
+  });
+  layer.init(viewer, { panel: { invalidate() {} } });
+  layer.enable();
+  await layer.chooseWorld();
+  assert.ok(onClick, 'click handler installed');
+  const points = draw.find('meshtastic-mesh:points');
+  assert.equal(points.items.size, n - 1);
+  const pickId = [...points.items.keys()][7];
+  assert.match(pickId, /^meshtastic:![0-9a-f]{8}$/);
+  const nodeId = pickId.slice('meshtastic:'.length);
+  const click = ({ top = null, near = null } = {}) => ({
+    screenPosition: { x: 10, y: 10 },
+    topHit: top,
+    windowHit: () => ({
+      id: near,
+      drawHit: near ? { set: 'meshtastic-mesh:points', id: near } : null,
+      surface: !near,
+    }),
+  });
+
+  // The exact pick of the point.
+  onClick(click({ top: { set: 'meshtastic-mesh:points', id: pickId } }));
+  assert.equal(cards.at(-1).length, 1);
+  assert.equal(cards.at(-1)[0].id, `meshtastic-card:${nodeId}`);
+  assert.equal(layer.recordIdForPick(pickId), nodeId);
+
+  // A click a few pixels off the point (the exact pick finds only the map)
+  // still opens that node's card: the real-browser bug.
+  onClick(click());
+  assert.equal(cards.at(-1).length, 0, 'open map lets go');
+  onClick(click({ near: pickId }));
+  assert.equal(cards.at(-1).length, 1);
+  assert.equal(cards.at(-1)[0].id, `meshtastic-card:${nodeId}`);
+
+  // Another layer's item near the click is not ours, and not empty map.
+  onClick(click({ near: 'flight:abc' }));
+  assert.equal(cards.at(-1).length, 0);
+  layer.destroy();
+  assert.equal(onClick, null);
+});

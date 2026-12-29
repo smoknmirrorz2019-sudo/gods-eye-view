@@ -56,6 +56,12 @@ export const MESH_POLL_MS = 60_000;
 export const MESH_WORLD_POLL_MS = 5 * 60_000;
 const MARKER_PX = 22;
 const POINT_PX = 7;
+/**
+ * How far around a click a dense point is looked for, CSS px (as the
+ * satellites layer's dots): a 4-8 px point is mostly missed by the exact
+ * 3x3 pick.
+ */
+const POINT_PICK_WINDOW_PX = 14;
 /** Dense points shrink with distance so a continent of nodes stays legible. */
 const POINT_SCALE_BY_DISTANCE = Object.freeze({
   near: 50_000,
@@ -417,8 +423,21 @@ export function createMeshtasticLayer({
       // A card or label painted on top takes the click.
       if (picking.clickCard(click)) return;
       const picked = click.topHit;
-      const pickId = picked ? (picking.resolvePickId(picked) ?? null) : null;
-      const id = pickedRecordId(pickId);
+      let pickId = picked ? (picking.resolvePickId(picked) ?? null) : null;
+      let id = pickedRecordId(pickId);
+      // A dense mesh draws its nodes as points a few pixels wide: on open
+      // map, the node within a small window of the click is the one meant.
+      if (!id && !picked && typeof click.windowHit === 'function') {
+        const near = click.windowHit(
+          POINT_PICK_WINDOW_PX,
+          POINT_PICK_WINDOW_PX,
+        );
+        const nearId = pickedRecordId(near?.id);
+        if (nearId) {
+          pickId = near.id;
+          id = nearId;
+        }
+      }
       if (id) {
         _selectedId = id;
         publishCard();
