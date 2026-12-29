@@ -1,0 +1,902 @@
+{
+  "31709748": {
+    "longName": "Node 01",
+    "shortName": "N01",
+    "hwModel": "M5STACK_CARDPUTER_ADV",
+    "role": "CLIENT",
+    "fwVersion": "2.7.26.54e0d8d",
+    "region": "EU_868",
+    "modemPreset": "MEDIUM_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 1,
+    "lastMapReport": 1798548907,
+    "latitude": 525139968,
+    "longitude": 134414336,
+    "altitude": 41,
+    "precision": 15,
+    "batteryLevel": 101,
+    "voltage": 4.33,
+    "airUtilTx": 0.027,
+    "uptime": 24669,
+    "lastDeviceMetrics": 1798548344,
+    "temperature": 22.86,
+    "relativeHumidity": 53.31,
+    "barometricPressure": 1006.438,
+    "lastEnvironmentMetrics": 1798548387,
+    "seenBy": {
+      "msh/EU_868/DE/Berlin/2/map/": 1798548907,
+      "msh/EU_868/DE/Berlin/2/e/MediumFast/!01e3da34": 1798548042,
+      "msh/EU_868/2/map/": 1798521923
+    }
+  },
+  "48607900": {
+    "longName": "Node 02",
+    "shortName": "N02",
+    "hwModel": "HELTEC_V3",
+    "role": "CLIENT",
+    "fwVersion": "2.7.18.4744010",
+    "region": "RU",
+    "modemPreset": "LONG_FAST",
+    "onlineLocalNodes": 16,
+    "lastMapReport": 1798547293,
+    "latitude": 543227904,
+    "longitude": 483590144,
+    "precision": 15,
+    "seenBy": {
+      "msh/RU/ULY/2/map/": 1798547293,
+      "msh/RU/ULY/2/e/LongFast/!02e5b29c": 1798533009
+    }
+  },
+  "67423655": {
+    "longName": "Node 03",
+    "shortName": "N03",
+    "hwModel": "RAK3401",
+    "role": "CLIENT",
+    "latitude": 335282176,
+    "longitude": -1121714176,
+    "altitude": 352,
+    "precision": 13,
+    "batteryLevel": 90,
+    "voltage": 4.056,
+    "chUtil": 22.022,
+    "airUtilTx": 0.407,
+    "uptime": 11589722,
+    "lastDeviceMetrics": 1798545582,
+    "seenBy": {
+      "msh/us/2/e/MediumFast/!6985921c": 1798538679
+    }
+  },
+  "164879488": {
+    "longName": "Node 04",
+    "shortName": "N04",
+    "hwModel": "HELTEC_V3",
+    "role": "CLIENT",
+    "fwVersion": "2.7.26.54e0d8d",
+    "region": "US",
+    "modemPreset": "LONG_TURBO",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 127,
+    "lastMapReport": 1798522076,
+    "latitude": 341573632,
+    "longitude": -1183580160,
+    "altitude": 180,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/2/map/": 1798522076
+    }
+  },
+  "164946560": {
+    "longName": "Node 05",
+    "shortName": "N05",
+    "hwModel": "HELTEC_V3",
+    "role": "CLIENT",
+    "latitude": 600178688,
+    "longitude": 304218112,
+    "altitude": 23,
+    "precision": 14,
+    "batteryLevel": 71,
+    "voltage": 3.901,
+    "chUtil": 1.81,
+    "airUtilTx": 0.336,
+    "uptime": 7146,
+    "lastDeviceMetrics": 1798546527,
+    "seenBy": {
+      "msh/RU/SPB/2/e/MediumFast/!04c587b0": 1798546345,
+      "msh/RU/SPB/2/e/MediumFast/!238466cc": 1798539198,
+      "msh/RU/SPB/2/e/MediumFast/!2a34d7fe": 1798539194
+    }
+  },
+  "327609422": {
+    "longName": "Node 06",
+    "shortName": "N06",
+    "hwModel": "RAK4631",
+    "role": "CLIENT",
+    "latitude": 499777536,
+    "longitude": 205914112,
+    "altitude": 243,
+    "precision": 14,
+    "batteryLevel": 100,
+    "voltage": 5.02,
+    "chUtil": 3.692,
+    "airUtilTx": 0.374,
+    "uptime": 18126450,
+    "lastDeviceMetrics": 1798547021,
+    "temperature": 13.593,
+    "relativeHumidity": 55.165,
+    "barometricPressure": 987.188,
+    "lastEnvironmentMetrics": 1798549762,
+    "seenBy": {
+      "msh/EU_868/2/e/ShortFast/!433d7d0c": 1798540978
+    }
+  },
+  "361134707": {
+    "longName": "Node 07",
+    "shortName": "N07",
+    "hwModel": "RAK3401",
+    "role": "CLIENT",
+    "latitude": 426115072,
+    "longitude": -835321856,
+    "altitude": 277,
+    "precision": 14,
+    "batteryLevel": 101,
+    "voltage": 4.186,
+    "chUtil": 12.547,
+    "airUtilTx": 0.393,
+    "uptime": 158575,
+    "lastDeviceMetrics": 1798547892,
+    "seenBy": {
+      "msh/US/2/e/LongFast/!51b5fac7": 1798543209,
+      "msh/US/MI/2/e/LongFast/!df7e6438": 1798543202,
+      "msh/US/MI/2/e/LongFast/!aedf73a4": 1798521263
+    }
+  },
+  "463666700": {
+    "longName": "Node 08",
+    "shortName": "N08",
+    "hwModel": "HELTEC_V4",
+    "role": "CLIENT_BASE",
+    "fwVersion": "2.7.26.54e0d8d",
+    "region": "US",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 3,
+    "lastMapReport": 1798549051,
+    "latitude": 358678528,
+    "longitude": -786890752,
+    "altitude": 113,
+    "precision": 15,
+    "seenBy": {
+      "msh/US/2/map/": 1798549051
+    }
+  },
+  "480752502": {
+    "longName": "Node 09",
+    "shortName": "N09",
+    "hwModel": "HELTEC_MESH_NODE_T114",
+    "role": "CLIENT_BASE",
+    "latitude": 416546816,
+    "longitude": -87293952,
+    "altitude": 60,
+    "precision": 13,
+    "seenBy": {
+      "msh/EU_868/2/e/LongFast/!d0550df6": 1798537658
+    }
+  },
+  "536993235": {
+    "longName": "Node 10",
+    "shortName": "N10",
+    "hwModel": "TRACKER_T1000_E",
+    "role": "CLIENT",
+    "fwVersion": "2.7.26.54e0d8d",
+    "region": "US",
+    "modemPreset": "LONG_FAST",
+    "onlineLocalNodes": 25,
+    "lastMapReport": 1798548697,
+    "latitude": 602800128,
+    "longitude": 250740736,
+    "altitude": 26,
+    "precision": 14,
+    "batteryLevel": 46,
+    "voltage": 3.764,
+    "chUtil": 2.68,
+    "airUtilTx": 0.65,
+    "uptime": 174211,
+    "lastDeviceMetrics": 1798547858,
+    "temperature": 21.267,
+    "lux": 20,
+    "lastEnvironmentMetrics": 1798544475,
+    "seenBy": {
+      "msh/US/2/map/": 1798548697,
+      "msh/US/2/e/EdgeFastLow/!2001ddd3": 1798547981,
+      "msh/EU_868/FI/2/e/EdgeFastLow/!d4a89c1c": 1798547386
+    }
+  },
+  "1130122160": {
+    "longName": "Node 11",
+    "shortName": "N11",
+    "hwModel": "LILYGO_TBEAM_S3_CORE",
+    "role": "CLIENT_BASE",
+    "latitude": 368312320,
+    "longitude": -1198260224,
+    "altitude": 308,
+    "precision": 13,
+    "temperature": 25.41,
+    "relativeHumidity": 48.63,
+    "barometricPressure": 999.456,
+    "lastEnvironmentMetrics": 1798548886,
+    "seenBy": {
+      "msh/US/CA/fresnocounty/2/e/LongFast/!9387896c": 1798547790
+    }
+  },
+  "1136100548": {
+    "longName": "Node 12",
+    "shortName": "N12",
+    "hwModel": "HELTEC_WSL_V3",
+    "role": "CLIENT_BASE",
+    "latitude": 474742784,
+    "longitude": 191627264,
+    "altitude": 137,
+    "precision": 13,
+    "batteryLevel": 101,
+    "voltage": 4.21,
+    "chUtil": 20.57,
+    "airUtilTx": 1.34,
+    "uptime": 1716941,
+    "lastDeviceMetrics": 1798543939,
+    "temperature": 18.7,
+    "barometricPressure": 1002.53,
+    "lastEnvironmentMetrics": 1798545730,
+    "seenBy": {
+      "msh/EU_868/HU/2/e/MediumFast/!4a2729d4": 1798535468,
+      "msh/EU_868/HU/2/e/MediumFast/!d45a9a80": 1798535461
+    }
+  },
+  "1139025796": {
+    "longName": "Node 13",
+    "shortName": "N13",
+    "hwModel": "RAK4631",
+    "role": "ROUTER",
+    "latitude": 328466432,
+    "longitude": -1167851520,
+    "altitude": 1925,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/CA/sandiegocounty/2/e/LongFast/!e2e4b610": 1798534477
+    }
+  },
+  "1198991087": {
+    "longName": "Node 14",
+    "shortName": "N14",
+    "hwModel": "THINKNODE_M3",
+    "role": "CLIENT",
+    "latitude": 534511616,
+    "longitude": 146014208,
+    "altitude": -35,
+    "precision": 13,
+    "temperature": 20.562,
+    "relativeHumidity": 36.551,
+    "lastEnvironmentMetrics": 1798547404,
+    "seenBy": {
+      "msh/EU_868/2/e/MediumFast/!69119bc8": 1798549683
+    }
+  },
+  "1227917336": {
+    "longName": "Node 15",
+    "shortName": "N15",
+    "hwModel": "RAK4631",
+    "role": "CLIENT",
+    "latitude": 418119680,
+    "longitude": -719060992,
+    "altitude": 68,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/CT/2/e/LongFast/!147ccb34": 1798536259
+    }
+  },
+  "1236734124": {
+    "longName": "Node 16",
+    "shortName": "N16",
+    "hwModel": "HELTEC_V4",
+    "role": "CLIENT",
+    "latitude": 280756224,
+    "longitude": -817627136,
+    "altitude": 43,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/FL/2/e/LongFast/!139a7b27": 1798546467
+    }
+  },
+  "1236766164": {
+    "longName": "Node 17",
+    "shortName": "N17",
+    "hwModel": "HELTEC_V4",
+    "role": "CLIENT_BASE",
+    "fwVersion": "2.7.26.54e0d8d",
+    "region": "US",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 12,
+    "lastMapReport": 1798549833,
+    "latitude": 428736512,
+    "longitude": -879362048,
+    "altitude": 210,
+    "precision": 14,
+    "seenBy": {
+      "msh/US/2/e/LongFast/!49b78dd4": 1798549869,
+      "msh/US/2/map/": 1798549833
+    }
+  },
+  "1358241427": {
+    "longName": "Node 18",
+    "shortName": "N18",
+    "hwModel": "PORTDUINO",
+    "role": "CLIENT",
+    "fwVersion": "0.7.9",
+    "region": "US",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 9,
+    "lastMapReport": 1798546763,
+    "latitude": 418775040,
+    "longitude": -876216320,
+    "altitude": 200,
+    "precision": 14,
+    "batteryLevel": 101,
+    "voltage": 5,
+    "airUtilTx": 0.08,
+    "uptime": 1434726,
+    "lastDeviceMetrics": 1798548787,
+    "seenBy": {
+      "msh/US/IL/Chi/2/map/": 1798546763
+    }
+  },
+  "1393790295": {
+    "longName": "Node 19",
+    "shortName": "N19",
+    "hwModel": "RAK4631",
+    "role": "CLIENT",
+    "fwVersion": "2.7.15.567b8ea",
+    "region": "EU_868",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 1,
+    "lastMapReport": 1798546382,
+    "latitude": 601161728,
+    "longitude": 244121600,
+    "altitude": 20,
+    "precision": 15,
+    "seenBy": {
+      "msh/EU_868/FI/2/map/": 1798546382
+    }
+  },
+  "1432136136": {
+    "longName": "Node 20",
+    "shortName": "N20",
+    "hwModel": "UNSET",
+    "role": "CLIENT",
+    "region": "UNSET",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "lastMapReport": 1798529763,
+    "latitude": 370737152,
+    "longitude": -945094656,
+    "altitude": 311,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/MO/2/map/": 1798529763
+    }
+  },
+  "1528047068": {
+    "longName": "Node 21",
+    "shortName": "N21",
+    "hwModel": "HELTEC_MESH_POCKET",
+    "role": "CLIENT",
+    "latitude": 368312320,
+    "longitude": -760479744,
+    "altitude": 11,
+    "precision": 13,
+    "batteryLevel": 23,
+    "voltage": 3.672,
+    "chUtil": 3.205,
+    "airUtilTx": 0.273,
+    "lastDeviceMetrics": 1798549052,
+    "seenBy": {
+      "msh/US/2/e/LongFast/!e3756314": 1798546299
+    }
+  },
+  "1593604945": {
+    "longName": "Node 22",
+    "shortName": "N22",
+    "hwModel": "RAK4631",
+    "role": "CLIENT",
+    "latitude": 353107968,
+    "longitude": -1189871616,
+    "altitude": 108,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/CA/centralvalley/2/e/LongFast/!d7f00731": 1798549620
+    }
+  },
+  "1603300812": {
+    "longName": "Node 23",
+    "shortName": "N23",
+    "hwModel": "HELTEC_V4",
+    "role": "CLIENT_BASE",
+    "latitude": 390856704,
+    "longitude": -775159808,
+    "altitude": 112,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/2/e/LongFast/!7a00017c": 1798542560
+    }
+  },
+  "1637587302": {
+    "longName": "Node 24",
+    "shortName": "N24",
+    "hwModel": "TRACKER_T1000_E",
+    "role": "CLIENT",
+    "latitude": 411697152,
+    "longitude": -801767424,
+    "altitude": 396,
+    "precision": 14,
+    "seenBy": {
+      "msh/US/PA/WPAmesh/2/e/LongFast/!02ee524c": 1798546809
+    }
+  },
+  "1770304112": {
+    "longName": "Node 25",
+    "shortName": "N25",
+    "hwModel": "HELTEC_V4",
+    "role": "CLIENT",
+    "latitude": 418643968,
+    "longitude": -881065984,
+    "altitude": 228,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/IL/Chi/2/e/LongFast/!df81da3a": 1798540657,
+      "msh/US/IL/Chi/2/e/LongFast/!a2e1a364": 1798540648,
+      "msh/US/IL/Chi/2/e/LongFast/!a038f5f0": 1798524756
+    }
+  },
+  "1770331000": {
+    "longName": "Node 26",
+    "shortName": "N26",
+    "hwModel": "HELTEC_V4",
+    "role": "CLIENT",
+    "fwVersion": "2.7.15.567b8ea",
+    "region": "US",
+    "modemPreset": "MEDIUM_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 7,
+    "lastMapReport": 1798549900,
+    "latitude": 336855040,
+    "longitude": -844365824,
+    "altitude": 303,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/GA/2/map/": 1798549900
+    }
+  },
+  "1819556780": {
+    "longName": "Node 27",
+    "shortName": "N27",
+    "hwModel": "TBEAM",
+    "role": "CLIENT",
+    "fwVersion": "2.7.26.54e0d8d",
+    "region": "KR",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 3,
+    "lastMapReport": 1798548456,
+    "latitude": 371458048,
+    "longitude": 1270611968,
+    "precision": 13,
+    "seenBy": {
+      "msh/KR/2/e/LongFast/!6c743bac": 1798548751,
+      "msh/KR/2/map/": 1798548456
+    }
+  },
+  "1875575622": {
+    "longName": "Node 28",
+    "shortName": "N28",
+    "hwModel": "HELTEC_MESH_NODE_T114",
+    "role": "CLIENT",
+    "latitude": 501284864,
+    "longitude": 199819264,
+    "altitude": 444,
+    "precision": 15,
+    "seenBy": {
+      "msh/EU_868/2/e/ShortFast/!433d7d0c": 1798530158
+    }
+  },
+  "2233098006": {
+    "longName": "Node 29",
+    "shortName": "N29",
+    "hwModel": "HELTEC_MESH_NODE_T114",
+    "role": "CLIENT",
+    "latitude": 251461632,
+    "longitude": 1214840832,
+    "altitude": 43,
+    "precision": 15,
+    "seenBy": {
+      "msh/TW/2/e/MediumFast/!b03c7c28": 1798542570
+    }
+  },
+  "2356339317": {
+    "longName": "Node 30",
+    "shortName": "N30",
+    "hwModel": "SEEED_SOLAR_NODE",
+    "role": "CLIENT",
+    "latitude": 344719360,
+    "longitude": -801374208,
+    "altitude": 124,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/SC/2/e/LongFast/!1332dd7c": 1798543540
+    }
+  },
+  "2405990468": {
+    "longName": "Node 31",
+    "shortName": "N31",
+    "hwModel": "HELTEC_V3",
+    "role": "CLIENT_BASE",
+    "fwVersion": "2.7.26.54e0d8d",
+    "region": "EU_868",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 66,
+    "lastMapReport": 1798546685,
+    "latitude": 461242368,
+    "longitude": 60162048,
+    "altitude": 489,
+    "precision": 14,
+    "seenBy": {
+      "msh/EU_868/2/map/": 1798546685
+    }
+  },
+  "2410052488": {
+    "longName": "Node 32",
+    "shortName": "N32",
+    "hwModel": "HELTEC_V4",
+    "role": "CLIENT_BASE",
+    "latitude": 454557696,
+    "longitude": -738721792,
+    "altitude": 31,
+    "precision": 12,
+    "seenBy": {
+      "msh/CA/2/e/LongFast/!8fa67b88": 1798549168
+    }
+  },
+  "2456099921": {
+    "longName": "Node 33",
+    "shortName": "N33",
+    "hwModel": "SEEED_SOLAR_NODE",
+    "role": "ROUTER_LATE",
+    "latitude": 541327360,
+    "longitude": 121372672,
+    "altitude": 105,
+    "precision": 13,
+    "batteryLevel": 27,
+    "voltage": 3.389,
+    "chUtil": 8.635,
+    "airUtilTx": 0.066,
+    "uptime": 65,
+    "lastDeviceMetrics": 1798546795,
+    "seenBy": {
+      "msh/EU_868/mv/2/e/LongFast/!7d9a9efc": 1798546782,
+      "msh/EU_868/mv/2/e/LongFast/!db2948e0": 1798536409,
+      "msh/EU_868/mv/2/e/LongFast/!62d9fc4c": 1798535955
+    }
+  },
+  "2661366620": {
+    "longName": "Node 34",
+    "shortName": "N34",
+    "hwModel": "HELTEC_V3",
+    "role": "CLIENT_BASE",
+    "latitude": 417071104,
+    "longitude": -939261952,
+    "altitude": 318,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/2/e/LongFast/!81ec2865": 1798545130
+    }
+  },
+  "2697772596": {
+    "longName": "Node 35",
+    "shortName": "N35",
+    "hwModel": "HELTEC_V3",
+    "role": "CLIENT",
+    "latitude": 481820672,
+    "longitude": 116916224,
+    "precision": 12,
+    "seenBy": {
+      "msh/EU_868/2/e/LongFast/!04059064": 1798544332
+    }
+  },
+  "2751678476": {
+    "longName": "Node 36",
+    "shortName": "N36",
+    "hwModel": "HELTEC_V4",
+    "role": "CLIENT",
+    "fwVersion": "2.8.2.d5f1619",
+    "region": "EU_868",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 1,
+    "lastMapReport": 1798548131,
+    "latitude": 517406720,
+    "longitude": 587923456,
+    "altitude": 278,
+    "precision": 15,
+    "seenBy": {
+      "msh/RU/ORS/2/map/": 1798548131
+    }
+  },
+  "2997299200": {
+    "longName": "Node 37",
+    "shortName": "N37",
+    "hwModel": "HELTEC_V4",
+    "role": "CLIENT",
+    "latitude": 424411136,
+    "longitude": 141819904,
+    "altitude": 27,
+    "precision": 13,
+    "seenBy": {
+      "msh/EU_868/IT/2/e/MediumFast/!a35b8180": 1798549333,
+      "msh/EU_868/IT/2/e/MediumFast/!6984efa8": 1798543965,
+      "msh/EU_868/IT/2/e/MediumFast/!088ab384": 1798538744
+    }
+  },
+  "3148363068": {
+    "longName": "Node 38",
+    "shortName": "N38",
+    "hwModel": "TBEAM",
+    "role": "CLIENT",
+    "fwVersion": "2.7.15.567b8ea",
+    "region": "RU",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 9,
+    "lastMapReport": 1798543279,
+    "latitude": 617742336,
+    "longitude": 343801856,
+    "altitude": 202,
+    "precision": 14,
+    "batteryLevel": 100,
+    "voltage": 4.141,
+    "chUtil": 3.21,
+    "airUtilTx": 0.55,
+    "uptime": 919967,
+    "lastDeviceMetrics": 1798548820,
+    "temperature": 27.85,
+    "relativeHumidity": 34.86,
+    "barometricPressure": 983.909,
+    "lastEnvironmentMetrics": 1798548887,
+    "seenBy": {
+      "msh/RU/PTZ/2/map/": 1798543279
+    }
+  },
+  "3218588064": {
+    "longName": "Node 39",
+    "shortName": "N39",
+    "hwModel": "DIY_V1",
+    "role": "ROUTER_LATE",
+    "latitude": 417726464,
+    "longitude": -1118699520,
+    "altitude": 1361,
+    "precision": 14,
+    "batteryLevel": 101,
+    "voltage": -0.001,
+    "chUtil": 20.952,
+    "airUtilTx": 1.957,
+    "lastDeviceMetrics": 1798549901,
+    "seenBy": {
+      "msh/US/UT/2/e/Freq51/!72dbc92a": 1798539939
+    }
+  },
+  "3227165549": {
+    "longName": "Node 40",
+    "shortName": "N40",
+    "hwModel": "RAK4631",
+    "role": "CLIENT_BASE",
+    "latitude": 539099136,
+    "longitude": 94765056,
+    "altitude": 2,
+    "precision": 14,
+    "seenBy": {
+      "msh/EU_868/DE/Buxtehude/2/e/LongFast/!0d93adeb": 1798541750,
+      "msh/EU_868/2/e/LongFast/!6c71f820": 1798541729
+    }
+  },
+  "3299270388": {
+    "longName": "Node 41",
+    "shortName": "N41",
+    "hwModel": "RAK4631",
+    "role": "CLIENT_BASE",
+    "latitude": 347865088,
+    "longitude": -850657280,
+    "altitude": 282,
+    "precision": 13,
+    "batteryLevel": 77,
+    "voltage": 3.962,
+    "chUtil": 0.6,
+    "airUtilTx": 0.259,
+    "uptime": 4730179,
+    "lastDeviceMetrics": 1798549456,
+    "seenBy": {
+      "msh/US/2/e/MediumFast/!f5d5c4c8": 1798535113,
+      "msh/US/GSMC/2/e/MediumFast/!db2b13f8": 1798535104,
+      "msh/US/GA/2/e/MediumFast/!f66f9b54": 1798535099
+    }
+  },
+  "3332446405": {
+    "longName": "Node 42",
+    "shortName": "N42",
+    "hwModel": "RAK4631",
+    "role": "CLIENT",
+    "latitude": 405012480,
+    "longitude": -800325632,
+    "altitude": 383,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/PA/WPAmesh/2/e/LongFast/!ba6a6258": 1798537233,
+      "msh/US/PA/WPAmesh/2/e/LongFast/!6985403c": 1798537216,
+      "msh/US/PA/WPAmesh/2/e/LongFast/!158452c9": 1798537212
+    }
+  },
+  "3353762684": {
+    "longName": "Node 43",
+    "shortName": "N43",
+    "hwModel": "SEEED_WIO_TRACKER_L1",
+    "role": "CLIENT",
+    "latitude": 339607552,
+    "longitude": -1180303360,
+    "altitude": 35,
+    "precision": 14,
+    "seenBy": {
+      "msh/US/CA/socalmesh/2/e/LongTurbo/!1de915b4": 1798530578,
+      "msh/US/CA/socalmesh/2/e/LongTurbo/!f6623764": 1798530408,
+      "msh/US/CA/socalmesh/2/e/LongTurbo/!275486ea": 1798530400
+    }
+  },
+  "3389536190": {
+    "longName": "Node 44",
+    "shortName": "N44",
+    "hwModel": "TRACKER_T1000_E",
+    "role": "CLIENT_MUTE",
+    "fwVersion": "2.7.26.54e0d8d",
+    "region": "US",
+    "modemPreset": "LONG_FAST",
+    "hasDefaultCh": true,
+    "onlineLocalNodes": 17,
+    "lastMapReport": 1798547539,
+    "latitude": 384172032,
+    "longitude": -899022848,
+    "altitude": 151,
+    "precision": 14,
+    "batteryLevel": 101,
+    "voltage": 4.188,
+    "chUtil": 15.678,
+    "airUtilTx": 0.026,
+    "uptime": 9069210,
+    "lastDeviceMetrics": 1798546092,
+    "temperature": 24.256,
+    "lux": 9,
+    "lastEnvironmentMetrics": 1798546815,
+    "seenBy": {
+      "msh/US/MeshSTL/2/map/": 1798547539,
+      "msh/US/MeshSTL/2/e/LongFast/!6772c039": 1798541669
+    }
+  },
+  "3492161258": {
+    "longName": "Node 45",
+    "shortName": "N45",
+    "hwModel": "SEEED_SOLAR_NODE",
+    "role": "CLIENT_BASE",
+    "latitude": 466878464,
+    "longitude": -922484736,
+    "altitude": 207,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/MN/TWM/2/e/LongFast/!0f1f93fe": 1798549554
+    }
+  },
+  "3569163700": {
+    "longName": "Node 46",
+    "shortName": "N46",
+    "hwModel": "TLORA_T3_S3",
+    "role": "CLIENT",
+    "latitude": 391774208,
+    "longitude": 219807744,
+    "altitude": 550,
+    "precision": 14,
+    "batteryLevel": 101,
+    "voltage": 4.356,
+    "chUtil": 5.5,
+    "airUtilTx": 0.046,
+    "uptime": 67,
+    "lastDeviceMetrics": 1798548117,
+    "seenBy": {
+      "msh/EU_868/2/e/LongFast/!dae0a288": 1798549722,
+      "msh/EU_868/2/e/LongFast/!3d53d295": 1798542754
+    }
+  },
+  "3587164032": {
+    "longName": "Node 47",
+    "shortName": "N47",
+    "hwModel": "NRF52_PROMICRO_DIY",
+    "role": "CLIENT_MUTE",
+    "latitude": 354877440,
+    "longitude": 240844800,
+    "altitude": 6,
+    "precision": 15,
+    "batteryLevel": 88,
+    "voltage": 4.04,
+    "chUtil": 2.137,
+    "airUtilTx": 0.018,
+    "uptime": 258406,
+    "lastDeviceMetrics": 1798548248,
+    "seenBy": {
+      "msh/EU_868/2/e/LongFast/!9e75349c": 1798544238,
+      "msh/EU_868/2/e/LongFast/!d4814780": 1798544226
+    }
+  },
+  "3817348576": {
+    "longName": "Node 48",
+    "shortName": "N48",
+    "hwModel": "PORTDUINO",
+    "role": "CLIENT_BASE",
+    "latitude": 407633920,
+    "longitude": -744751104,
+    "altitude": 116,
+    "precision": 13,
+    "seenBy": {
+      "msh/US/NJ/2/e/LongFast/!f1bce85c": 1798545424,
+      "msh/US/2/e/LongFast/!e3881de0": 1798545416
+    }
+  },
+  "4083308975": {
+    "longName": "Node 49",
+    "shortName": "N49",
+    "hwModel": "RAK4631",
+    "role": "CLIENT_BASE",
+    "latitude": 462094336,
+    "longitude": -633405440,
+    "altitude": 100,
+    "precision": 15,
+    "batteryLevel": 101,
+    "voltage": 4.302,
+    "chUtil": 2.932,
+    "airUtilTx": 0.47,
+    "uptime": 342159,
+    "lastDeviceMetrics": 1798548274,
+    "temperature": 20.528,
+    "relativeHumidity": 30.334,
+    "barometricPressure": 996.446,
+    "lastEnvironmentMetrics": 1798548371,
+    "seenBy": {
+      "msh/CA/PE/2/e/LongFast/!8fa574d4": 1798548217
+    }
+  },
+  "4201408565": {
+    "longName": "Node 50",
+    "shortName": "N50",
+    "hwModel": "HELTEC_MESH_NODE_T114",
+    "role": "CLIENT",
+    "latitude": 249626624,
+    "longitude": 1215102976,
+    "altitude": 58,
+    "precision": 15,
+    "batteryLevel": 69,
+    "voltage": 3.888,
+    "chUtil": 3.487,
+    "airUtilTx": 0.839,
+    "uptime": 543633,
+    "lastDeviceMetrics": 1798548573,
+    "seenBy": {
+      "msh/TW/2/e/MediumFast/!1c7a0ab6": 1798549138,
+      "msh/TW/2/e/MediumFast/!a35c41fc": 1798549132,
+      "msh/TW/2/e/MediumFast/!db2b70e0": 1798549127
+    }
+  }
+}

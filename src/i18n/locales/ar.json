@@ -6360,5 +6360,18 @@
   "Meshtastic Mesh": "Meshtastic Mesh",
   "Could not read that file": "تعذّرت قراءة الملف",
   "Not an http(s) URL": "ليس عنوان URL من نوع http(s)",
-  "Mesh endpoint unavailable": "نقطة نهاية الشبكة غير متاحة"
+  "Mesh endpoint unavailable": "نقطة نهاية الشبكة غير متاحة",
+  "World live · meshmap.net": "العالم مباشرة · meshmap.net",
+  "World feed unavailable; showing the last nodes": "الموجز العالمي غير متاح؛ تُعرض آخر العُقد",
+  "World feed unavailable; is npm run dev running?": "الموجز العالمي غير متاح؛ هل npm run dev قيد التشغيل؟",
+  "World live": "العالم مباشرة",
+  "Nodes: {count}": "العُقد: {count}",
+  "Zoom in for links ({count} nodes in view)": "كبّر لرؤية الروابط ({count} عقدة في العرض)",
+  "Node data: meshmap.net, from public Meshtastic MQTT. Online: heard in the last hour; heard today: in the last 24 hours. Positions are shown no finer than each node shares them.": "بيانات العُقد: meshmap.net، من MQTT العام لـ Meshtastic. متصلة: سُمعت خلال الساعة الأخيرة؛ سُمعت اليوم: خلال آخر 24 ساعة. لا تُعرض المواقع أدق مما تشاركه كل عقدة.",
+  "Heard today": "سُمعت اليوم",
+  "Asia-Pacific": "آسيا والمحيط الهادئ",
+  "Role: {value}": "الدور: {value}",
+  "Battery: external power": "البطارية: تغذية خارجية",
+  "Battery: {value}%": "البطارية: {value}%",
+  "Position shown to {value}": "الموقع معروض بدقة {value}"
 }

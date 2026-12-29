@@ -5,6 +5,7 @@ import { createBrowserViteConfig } from '../../build/vite.js';
 import { localProviderPlugins } from '../providers/local.js';
 import { localMcpPlugin } from '../mcp/plugin.js';
 import { apiNotFoundPlugin } from './api-not-found.js';
+import { meshfeedProxyPlugin } from './meshfeed-proxy.js';
 import { conformanceReferencesPlugin } from './conformance-references.js';
 import { googleTokenUnavailablePlugin } from './google-token-unavailable.js';
 import { standaloneVoiceTools } from './voiceTools.js';
@@ -50,6 +51,8 @@ export function standaloneConfig(
       googleTokenUnavailablePlugin(),
       conformanceReferencesPlugin(),
       apiNotFoundPlugin(),
+      // Meshtastic Mesh "World live": meshmap.net relayed at /meshfeed/meshmap.
+      meshfeedProxyPlugin(),
       unwatchedRuntimeDirsPlugin(),
     ],
     googleApiKey: process.env.GOOGLE_MAPS_API_KEY,

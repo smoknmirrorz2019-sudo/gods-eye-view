@@ -19,13 +19,17 @@ import {
 import {
   DEFAULT_RANGE_KM,
   DEFAULT_RING_KM,
+  MESH_DETAIL_LIMIT,
   MESH_LINK_COLORS,
   MESH_RANGE_CHOICES_KM,
+  MESH_REGIONS,
   MESH_RING_CHOICES_KM,
   MESH_STATUS_COLORS,
   MESH_STATUS_LABELS,
+  densestRect,
   describeMeshNode,
   hexToRgba,
+  inRect,
   meshBounds,
   meshLinks,
   meshMarkerImage,
@@ -33,6 +37,7 @@ import {
 } from './model.js';
 import { MESHTASTIC_SAMPLE } from './sampleNodes.js';
 import {
+  MESH_WORLD_FEED_URL,
   createMeshtasticEndpointSource,
   normalizeEndpointUrl,
 } from './source.js';
@@ -47,14 +52,40 @@ const CARD_SOURCE_ID = 'meshtastic-card';
 const PICK_PREFIX = 'meshtastic:';
 /** Endpoint poll interval (the layer manager's refresh tick). */
 export const MESH_POLL_MS = 60_000;
+/** The worldwide feed is read at most this often (the source rebuilds about once a minute). */
+export const MESH_WORLD_POLL_MS = 5 * 60_000;
 const MARKER_PX = 22;
+const POINT_PX = 7;
+/** Dense points shrink with distance so a continent of nodes stays legible. */
+const POINT_SCALE_BY_DISTANCE = Object.freeze({
+  near: 50_000,
+  nearValue: 1.2,
+  far: 15_000_000,
+  farValue: 0.55,
+});
+const POINT_OUTLINE = Object.freeze([1, 1, 1, 0.85]);
 const LABEL_COHORT_LIMIT = 200;
 
 const MODE_TEXT = Object.freeze({
   sample: msg('Sample mesh (fictional)'),
   file: msg('File: {name}'),
   url: msg('Endpoint: {host}'),
+  world: msg('World live · meshmap.net'),
 });
+
+/** Statuses shown in the legend for each kind of source. */
+const LEGEND_STATUSES = Object.freeze({
+  world: Object.freeze(['online', 'recent', 'offline']),
+  other: Object.freeze(['online', 'deployed', 'offline', 'planned']),
+});
+
+/** "just now", "5m ago", "3h ago". */
+function shortAgo(ms, from) {
+  const minutes = Math.max(0, Math.floor((from - ms) / 60_000));
+  if (minutes < 1) return t('just now');
+  if (minutes < 60) return t('{minutes}m ago', { minutes });
+  return t('{count}h ago', { count: Math.floor(minutes / 60) });
+}
 
 /**
  * Meshtastic Mesh: community LoRa nodes from a file the person loads, an
@@ -89,13 +120,23 @@ export function createMeshtasticLayer({
   let _markers = null;
   let _links = null;
   let _rings = null;
+  /** Plain points for a dense mesh (above MESH_DETAIL_LIMIT nodes). */
+  let _points = null;
+  /** Whether the loaded mesh is drawn as dense points. */
+  let _dense = false;
+  /** The nodes that get links, rings and labels: all, or those in view. */
+  let _detail = [];
+  /** Nodes in view when they were too many for detail, else null. */
+  let _crowdedInView = null;
+  let _moveEnd = null;
+  let _lastWorldAttempt = 0;
   let _records = new Map();
   let _pins = [];
   let _linkCount = 0;
   let _mode = 'sample';
   let _fileName = null;
   let _url = normalizeEndpointUrl(initialEndpoint);
-  if (_url) _mode = 'url';
+  if (_url) _mode = _url === MESH_WORLD_FEED_URL ? 'world' : 'url';
   let _fetchedAt = null;
   let _stale = false;
   let _lastError = null;
@@ -120,8 +161,9 @@ export function createMeshtasticLayer({
 
   const horizon = createHorizonCull({
     getViewer: () => _viewer,
-    items: () => _pins,
+    items: () => (_dense ? [] : _pins),
     onChange: (changed) => {
+      if (_dense) return;
       const items = (changed?.length ? changed : _pins).map((pin) => pin.item);
       _markers?.upsert(items);
       render();
@@ -149,7 +191,7 @@ export function createMeshtasticLayer({
 
   function drawLinks() {
     if (!_links) return;
-    const links = meshLinks(records(), _rangeKm * 1000);
+    const links = meshLinks(_detail, _rangeKm * 1000);
     _linkCount = links.length;
     _links.set(
       links.map((link) => ({
@@ -177,7 +219,7 @@ export function createMeshtasticLayer({
     }
     const radius = _ringKm * 1000;
     _rings.set(
-      records().map((record) => {
+      _detail.map((record) => {
         const color =
           MESH_STATUS_COLORS[record.status] || MESH_STATUS_COLORS.planned;
         return {
@@ -200,8 +242,12 @@ export function createMeshtasticLayer({
 
   function publishLabels() {
     if (!overlayHost) return;
+    const detailIds = new Set(_detail.map((r) => r.id));
+    const labelled = _dense
+      ? _pins.filter((pin) => detailIds.has(pin.record.id))
+      : _pins;
     const entries = _enabled
-      ? _pins.slice(0, LABEL_COHORT_LIMIT).map((pin) =>
+      ? labelled.slice(0, LABEL_COHORT_LIMIT).map((pin) =>
           ambientLabelEntry({
             id: `meshtastic-label:${pin.record.id}`,
             position: pin.position,
@@ -221,8 +267,60 @@ export function createMeshtasticLayer({
     overlayHost.setVisible(LABEL_SOURCE_ID, _enabled);
   }
 
+  function pointItem(record) {
+    return {
+      id: `${PICK_PREFIX}${record.id}`,
+      pos: { lon: record.lon, lat: record.lat, height: 0 },
+      height: 'absolute',
+      pixelSize: POINT_PX,
+      color: hexToRgba(
+        MESH_STATUS_COLORS[record.status] || MESH_STATUS_COLORS.planned,
+        record.status === 'offline' ? 0.75 : 1,
+      ),
+      outlineColor: POINT_OUTLINE,
+      outlineWidth: 1,
+      scaleByDistance: POINT_SCALE_BY_DISTANCE,
+      // Over the ground and tiles; the set's horizon cull hides the far side.
+      disableDepthTest: Number.POSITIVE_INFINITY,
+    };
+  }
+
+  /**
+   * Which nodes get links, rings and labels: every node of a small mesh;
+   * for a dense one, the nodes in view once they are at most
+   * MESH_DETAIL_LIMIT, else none.
+   */
+  function chooseDetail() {
+    const all = records();
+    if (!_dense) {
+      _detail = all;
+      _crowdedInView = null;
+      return;
+    }
+    const camera = _viewer ? findCamera(_viewer) : null;
+    const rect = camera?.viewRectangle?.() ?? null;
+    const inView = rect ? all.filter((r) => inRect(r, rect)) : all;
+    if (inView.length <= MESH_DETAIL_LIMIT) {
+      _detail = inView;
+      _crowdedInView = null;
+    } else {
+      _detail = [];
+      _crowdedInView = inView.length;
+    }
+  }
+
+  function drawDetail() {
+    chooseDetail();
+    drawLinks();
+    drawRings();
+    publishLabels();
+    notifyRow();
+    render();
+  }
+
   function rebuild(list) {
     _records = new Map(list.map((record) => [record.id, record]));
+    _dense = list.length > MESH_DETAIL_LIMIT;
     _pins = list.map((record) => {
       const item = markerItem(record);
       return {
@@ -240,8 +338,15 @@ export function createMeshtasticLayer({
         },
       };
     });
-    _markers?.set(_pins.map((pin) => pin.item));
-    if (_enabled) horizon.update();
+    if (_dense) {
+      _markers?.set([]);
+      _points?.set(list.map(pointItem));
+    } else {
+      _points?.set([]);
+      _markers?.set(_pins.map((pin) => pin.item));
+      if (_enabled) horizon.update();
+    }
+    chooseDetail();
     drawLinks();
     drawRings();
     publishLabels();
@@ -335,9 +440,23 @@ export function createMeshtasticLayer({
     picking?.unregisterPickOwner(MESHTASTIC_LAYER_ID);
   }
 
+  function installMoveEnd() {
+    if (_moveEnd || !_viewer) return;
+    // A dense mesh works out links, rings and labels for the nodes in view
+    // once the camera settles (never per frame).
+    _moveEnd =
+      findCamera(_viewer)?.on?.('moveEnd', () => {
+        if (_enabled && _dense) drawDetail();
+      }) ?? null;
+  }
+
   // ---- data --------------------------------------------------------------
-  function loadSample() {
+  function loadSample({ forget = false } = {}) {
     _request?.abort();
+    if (forget && _mode === 'world') {
+      _url = null;
+      storeEndpoint?.(null);
+    }
     _mode = 'sample';
     _fileName = null;
     _lastError = null;
@@ -396,14 +515,41 @@ export function createMeshtasticLayer({
     }
     _url = url;
     storeEndpoint?.(url);
-    _mode = 'url';
-    _flyOnLoad = true;
+    _mode = url === MESH_WORLD_FEED_URL ? 'world' : 'url';
+    _lastWorldAttempt = 0;
+    _flyOnLoad = _mode !== 'world';
     await layer.update();
+  }
+
+  /** Switch to the worldwide live feed (meshmap.net through the local relay). */
+  async function chooseWorld() {
+    if (_mode === 'world' && _records.size) return;
+    _request?.abort();
+    _url = MESH_WORLD_FEED_URL;
+    storeEndpoint?.(MESH_WORLD_FEED_URL);
+    _mode = 'world';
+    _lastError = null;
+    _lastWorldAttempt = 0;
+    // Keep the current view: the nodes appear wherever the camera is.
+    _flyOnLoad = false;
+    notifyRow();
+    await layer.update();
+  }
+
+  /** Fly to a quick region of the worldwide feed. */
+  function flyToRegion(key) {
+    const region = MESH_REGIONS[key];
+    const camera = _viewer ? findCamera(_viewer) : null;
+    if (!region || !camera) return false;
+    announceNavigationAuthority('meshtastic-fly-to-region');
+    camera.flyTo({ rect: { ...region.rect } }, { durationS: 2 });
+    return true;
   }
 
   function flyToMesh() {
     const camera = _viewer ? findCamera(_viewer) : null;
-    const rect = meshBounds(records());
+    // A dense mesh: its busiest part, not the whole planet.
+    const rect = _dense ? densestRect(records()) : meshBounds(records());
     if (!camera || !rect) return false;
     announceNavigationAuthority('meshtastic-fly-to-mesh');
     camera.flyTo({ rect }, { durationS: 2 });
@@ -411,6 +557,7 @@ export function createMeshtasticLayer({
   }
 
   function modeText() {
+    if (_mode === 'world') return t(MODE_TEXT.world);
     if (_mode === 'file') return t(MODE_TEXT.file, { name: _fileName || '' });
     if (_mode === 'url') {
       let host = '';
@@ -428,7 +575,7 @@ export function createMeshtasticLayer({
     id: MESHTASTIC_LAYER_ID,
     name: 'Meshtastic Mesh',
     icon: '📡',
-    source: 'Your file · your endpoint · sample',
+    source: 'Your file · your endpoint · meshmap.net (World live) · sample',
     // Only an endpoint is polled; a file or the sample never fetches.
     updateInterval: MESH_POLL_MS,
 
@@ -453,13 +600,21 @@ export function createMeshtasticLayer({
         drawOrder: spriteDrawOrder(MESHTASTIC_LAYER_ID),
         show: false,
       });
+      _points = draw.points({
+        id: `${MESHTASTIC_LAYER_ID}:points`,
+        // Drawn over everything: hidden past the horizon instead.
+        horizonCull: true,
+        show: false,
+      });
     },
 
     enable() {
       _enabled = true;
-      for (const set of [_markers, _links, _rings]) if (set) set.show = true;
+      for (const set of [_markers, _points, _links, _rings])
+        if (set) set.show = true;
       installClickHandler();
-      if (!_records.size && _mode !== 'url') loadSample();
+      installMoveEnd();
+      if (!_records.size && _mode !== 'url' && _mode !== 'world') loadSample();
       else rebuild(records());
       render();
     },
@@ -468,8 +623,11 @@ export function createMeshtasticLayer({
       _enabled = false;
       _request?.abort();
       _request = null;
-      for (const set of [_markers, _links, _rings]) if (set) set.show = false;
+      for (const set of [_markers, _points, _links, _rings])
+        if (set) set.show = false;
       removeClickHandler();
+      _moveEnd?.();
+      _moveEnd = null;
       clearSelection();
       publishLabels();
       horizon.stop();
@@ -477,10 +635,19 @@ export function createMeshtasticLayer({
     },
 
     async update() {
-      if (!_enabled || _mode !== 'url' || !_url) return true;
+      if (!_enabled || (_mode !== 'url' && _mode !== 'world') || !_url)
+        return true;
+      if (_mode === 'world') {
+        // Polite polling: at most every five minutes, failures included.
+        if (_lastWorldAttempt && now() - _lastWorldAttempt < MESH_WORLD_POLL_MS)
+          return true;
+        _lastWorldAttempt = now();
+        notifyRow();
+      }
       _request?.abort();
       const request = new AbortController();
       _request = request;
+      if (_mode === 'world') notifyRow();
       try {
         const snapshot = await endpointSource.getSnapshot({
           url: _url,
@@ -497,19 +664,27 @@ export function createMeshtasticLayer({
         if (request.signal.aborted || _request !== request || !_enabled)
           return false;
         console.warn('[Data:Meshtastic] Endpoint error:', error);
-        _lastError = error?.message || msg('Mesh endpoint unavailable');
+        _lastError =
+          _mode === 'world'
+            ? _records.size
+              ? msg('World feed unavailable; showing the last nodes')
+              : msg('World feed unavailable; is npm run dev running?')
+            : error?.message || msg('Mesh endpoint unavailable');
         _stale = _records.size > 0;
         notifyRow();
         return false;
       } finally {
-        if (_request === request) _request = null;
+        if (_request === request) {
+          _request = null;
+          notifyRow();
+        }
       }
     },
 
     destroy() {
       layer.disable();
-      for (const set of [_markers, _links, _rings]) set?.dispose();
-      _markers = _links = _rings = null;
+      for (const set of [_markers, _points, _links, _rings]) set?.dispose();
+      _markers = _points = _links = _rings = null;
       _records = new Map();
       _pins = [];
       _viewer = null;
@@ -554,8 +729,12 @@ export function createMeshtasticLayer({
     loadText,
     /** Whether a dropped mesh file should come here (the layer is on). */
     acceptsDrops: () => _enabled,
-    /** Fly the camera to the loaded nodes. */
+    /** Fly the camera to the loaded nodes (a dense mesh: its busiest part). */
     flyToMesh,
+    /** Fly to a quick region (`north-america`, `europe`, `asia-pacific`, `world`). */
+    flyToRegion,
+    /** Switch to the worldwide live feed. */
+    chooseWorld,
 
     getRowControls() {
       const counts = statusCounts(records());
@@ -579,9 +758,18 @@ export function createMeshtasticLayer({
       chips.push(
         {
           id: 'sample',
+          group: t('Feed'),
           label: t('Sample'),
           active: _mode === 'sample',
-          onClick: () => loadSample(),
+          onClick: () => loadSample({ forget: true }),
+        },
+        {
+          id: 'world',
+          group: t('Feed'),
+          label: t('World live'),
+          active: _mode === 'world',
+          busy: _mode === 'world' && Boolean(_request),
+          onClick: () => void chooseWorld(),
         },
         {
           id: 'fly',
@@ -604,6 +792,16 @@ export function createMeshtasticLayer({
           params: { rangeKm: km },
         })),
       );
+      if (_mode === 'world')
+        chips.push(
+          ...Object.entries(MESH_REGIONS).map(([key, region]) => ({
+            id: `region-${key}`,
+            group: t('Region'),
+            label: t(region.label),
+            action: true,
+            onClick: () => flyToRegion(key),
+          })),
+        );
       if (_showRings)
         chips.push(
           ...MESH_RING_CHOICES_KM.map((km) => ({
@@ -614,17 +812,39 @@ export function createMeshtasticLayer({
             params: { ringKm: km },
           })),
         );
+      const legendStatuses =
+        _mode === 'world' ? LEGEND_STATUSES.world : LEGEND_STATUSES.other;
+      const info = [modeText()];
+      if (_mode === 'world') {
+        info.push(t('Nodes: {count}', { count: formatNumber(_records.size) }));
+        if (Number.isFinite(_fetchedAt))
+          info.push(t('Updated {age}', { age: shortAgo(_fetchedAt, now()) }));
+      }
+      info.push(
+        _crowdedInView === null
+          ? t('Links: {count}', { count: formatNumber(_linkCount) })
+          : t('Zoom in for links ({count} nodes in view)', {
+              count: formatNumber(_crowdedInView),
+            }),
+      );
       return {
         chips,
-        legend: MESH_STATUSES.map((status) => ({
-          label: t(MESH_STATUS_LABELS[status]),
-          count: counts[status],
-          color: MESH_STATUS_COLORS[status],
-        })),
-        info: `${modeText()} · ${t('Links: {count}', { count: formatNumber(_linkCount) })}`,
-        infoTitle: t(
-          'Community Meshtastic LoRa nodes. Links are estimated from distance and coloured by the weaker SNR. Nodes only: never publish home addresses.',
-        ),
+        legend: legendStatuses
+          .filter((status) => MESH_STATUSES.includes(status))
+          .map((status) => ({
+            label: t(MESH_STATUS_LABELS[status]),
+            count: counts[status],
+            color: MESH_STATUS_COLORS[status],
+          })),
+        info: info.join(' · '),
+        infoTitle:
+          _mode === 'world'
+            ? t(
+                'Node data: meshmap.net, from public Meshtastic MQTT. Online: heard in the last hour; heard today: in the last 24 hours. Positions are shown no finer than each node shares them.',
+              )
+            : t(
+                'Community Meshtastic LoRa nodes. Links are estimated from distance and coloured by the weaker SNR. Nodes only: never publish home addresses.',
+              ),
       };
     },
 
@@ -650,6 +870,7 @@ export function createMeshtasticLayer({
           id: r.id,
           shortName: r.shortName,
           hardware: r.hardware,
+          role: r.role ?? null,
           cluster: r.cluster,
           status: r.status,
           lat: r.lat,

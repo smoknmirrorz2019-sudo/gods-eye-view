@@ -1995,5 +1995,7 @@
   "src/data/reachArea.test.mjs",
   "src/ui/reachText.js",
   "src/app/hostExtensionPoints.test.mjs",
-  "src/layers/meshtastic/meshtastic.test.mjs"
+  "src/layers/meshtastic/meshtastic.test.mjs",
+  "server/standalone/meshfeed-proxy.js",
+  "server/standalone/meshfeed-proxy.test.mjs"
 ]

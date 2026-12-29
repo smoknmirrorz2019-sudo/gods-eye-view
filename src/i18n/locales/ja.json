@@ -5420,5 +5420,18 @@
   "Meshtastic Mesh": "Meshtastic Mesh",
   "Could not read that file": "ファイルを読み込めませんでした",
   "Not an http(s) URL": "http(s) の URL ではありません",
-  "Mesh endpoint unavailable": "メッシュのエンドポイントに接続できません"
+  "Mesh endpoint unavailable": "メッシュのエンドポイントに接続できません",
+  "World live · meshmap.net": "世界ライブ · meshmap.net",
+  "World feed unavailable; showing the last nodes": "世界フィードを取得できません。最後のノードを表示しています",
+  "World feed unavailable; is npm run dev running?": "世界フィードを取得できません。npm run dev は起動していますか？",
+  "World live": "世界ライブ",
+  "Nodes: {count}": "ノード: {count}",
+  "Zoom in for links ({count} nodes in view)": "リンクを見るにはズームイン（表示中 {count} ノード）",
+  "Node data: meshmap.net, from public Meshtastic MQTT. Online: heard in the last hour; heard today: in the last 24 hours. Positions are shown no finer than each node shares them.": "ノードデータ: meshmap.net（公開 Meshtastic MQTT より）。オンライン: 過去 1 時間以内に受信、本日受信: 過去 24 時間以内。位置は各ノードが共有する精度より細かく表示しません。",
+  "Heard today": "本日受信",
+  "Asia-Pacific": "アジア太平洋",
+  "Role: {value}": "役割: {value}",
+  "Battery: external power": "バッテリー: 外部電源",
+  "Battery: {value}%": "バッテリー: {value}%",
+  "Position shown to {value}": "位置の精度: {value}"
 }

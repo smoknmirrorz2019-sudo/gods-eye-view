@@ -5608,5 +5608,18 @@
   "Meshtastic Mesh": "Meshtastic Mesh",
   "Could not read that file": "Kunde inte läsa filen",
   "Not an http(s) URL": "Inte en http(s)-URL",
-  "Mesh endpoint unavailable": "Mesh-slutpunkten är inte tillgänglig"
+  "Mesh endpoint unavailable": "Mesh-slutpunkten är inte tillgänglig",
+  "World live · meshmap.net": "Världen live · meshmap.net",
+  "World feed unavailable; showing the last nodes": "Världsflödet är inte tillgängligt; visar de senaste noderna",
+  "World feed unavailable; is npm run dev running?": "Världsflödet är inte tillgängligt; körs npm run dev?",
+  "World live": "Världen live",
+  "Nodes: {count}": "Noder: {count}",
+  "Zoom in for links ({count} nodes in view)": "Zooma in för länkar ({count} noder i vyn)",
+  "Node data: meshmap.net, from public Meshtastic MQTT. Online: heard in the last hour; heard today: in the last 24 hours. Positions are shown no finer than each node shares them.": "Noddata: meshmap.net, från offentlig Meshtastic-MQTT. Online: hörd den senaste timmen; hörd i dag: de senaste 24 timmarna. Positioner visas aldrig noggrannare än varje nod delar dem.",
+  "Heard today": "Hörd i dag",
+  "Asia-Pacific": "Asien–Stillahavsområdet",
+  "Role: {value}": "Roll: {value}",
+  "Battery: external power": "Batteri: extern ström",
+  "Battery: {value}%": "Batteri: {value} %",
+  "Position shown to {value}": "Position visad till {value}"
 }

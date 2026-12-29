@@ -16,6 +16,59 @@ contacts, messages or anything that follows a person.
 
 ## Where the nodes come from
 
+The **Feed** chips pick between the bundled **Sample** (the default, fully
+offline) and **World live**. Your own file or endpoint (below) replaces
+either.
+
+### World live (meshmap.net)
+
+**World live** shows every position-reporting node heard on the public
+Meshtastic MQTT server, worldwide (about 9,800 nodes on 29 December 2026),
+from [meshmap.net](https://meshmap.net)'s public `nodes.json`
+([project](https://github.com/brianshea2/meshmap.net); its code is AGPL-3.0,
+this layer only reads the published JSON and uses none of its code). The
+credit "Node data: meshmap.net, from public Meshtastic MQTT" is in the
+layer row (hover its info line); the row also shows the node count and how
+long ago the feed was read.
+
+- **How it is fetched.** meshmap.net sends no CORS header, so the page
+  cannot read it directly. `npm run dev` (and `npm run preview`) relay it at
+  **`/meshfeed/meshmap`** (`server/standalone/meshfeed-proxy.js`): no key, no
+  cookies, at most one upstream read a minute however many tabs ask, and the
+  last good copy (up to 30 minutes old) if meshmap.net blips. The same path
+  also works in **Endpoint URL…**.
+- **How often.** The layer reads it when you choose World live and then at
+  most **every 5 minutes** while the layer is on (the source itself rebuilds
+  about once a minute). If a read fails, the nodes already shown stay and the
+  row says the feed is unavailable; it tries again 5 minutes later.
+- **Status by age** of the newest report (`seenBy`): **online** heard in the
+  last hour (sage), **heard today** within 24 hours (gold), **offline** older
+  (coral). Nodes without a position or at 0, 0 are skipped.
+- **Privacy.** A position is never shown finer than the node itself shares
+  it (its Meshtastic _precision bits_, typically ±1.5–5.8 km), and never
+  finer than 16 bits (±~360 m) even when a node reports more: the point is
+  drawn at the centre of that cell and the card rounds its coordinates to
+  match and says "Position shown to ±…". The card shows the short and long
+  name as meshmap.net publishes them, hardware, role and battery; nothing
+  else about the owner is read. `getAnalystRecords` carries only what the
+  card shows.
+- **Ten thousand nodes.** Above 500 nodes the layer draws plain points that
+  shrink with distance instead of icons. Hop links, coverage rings and labels
+  are worked out only for the nodes in view, once the camera settles, and
+  only when 500 or fewer are in view; otherwise the row says "Zoom in for
+  links (N nodes in view)". **Fly to** goes to the busiest area; the
+  **Region** chips jump to North America, Europe, Asia-Pacific or the whole
+  World. Choosing World live keeps your current view.
+- **Static deploys.** A build served without the Vite server (plain static
+  hosting) has no relay, so World live will report the feed unavailable
+  there. To use it, run a small proxy of your own that serves
+  `https://meshmap.net/nodes.json` at `/meshfeed/meshmap` on the same origin
+  (cache it at least 60 s, as the relay does). None is provided.
+- Your choice is remembered in this browser (`gev.meshtastic.endpoint`
+  holds `/meshfeed/meshmap`); pressing **Sample** forgets it.
+
+### Other sources
+
 In order of preference:
 
 1. **Your own file.** Press **Load file…** in the layer row and pick a
@@ -59,6 +112,9 @@ Any of these shapes works:
 - A plain **array** of node objects, or `{ "nodes": [ ... ] }`, each with
   `lat`/`lon` (or `latitude`/`longitude`) plus the fields above
   (`shortName`, `hwModel`, `lastSeen` spellings are accepted too).
+- **meshmap.net's own `nodes.json`** (keyed by node number, integer
+  `latitude`/`longitude` × 10⁷, `precision`, `seenBy`), read as World live
+  reads it, e.g. a copy you saved.
 - A **meshmap-style object** keyed by node id, whose values carry
   `latitudeI`/`longitudeI` (degrees × 10⁷, as Meshtastic position packets
   do) or `latitude`/`longitude`, `shortName`, `longName`, `hwModel`,
@@ -84,10 +140,11 @@ _deployed_. Nodes at 0, 0 (no GPS fix) are skipped.
   model.
 - **Click a node** for its card: status, node id, hardware, cluster, SNR,
   antenna height, last seen and position.
-- **Fly to mesh** frames every loaded node.
+- **Fly to mesh** frames every loaded node (a mesh of more than 500 nodes:
+  its busiest area).
 
 Shared view links carry only whether the layer is on (token `04`); never
-the file, the endpoint or the nodes.
+the file, the endpoint, the feed choice or the nodes.
 
 ## Look and theme
 
@@ -100,12 +157,18 @@ and dark base maps.
 
 - `src/layers/meshtastic/records.js`: parsing and normalizing nodes.
 - `src/layers/meshtastic/model.js`: colours, links, bounds, card text.
-- `src/layers/meshtastic/source.js`: the endpoint reader.
+- `src/layers/meshtastic/source.js`: the endpoint reader and the World live
+  preset (`/meshfeed/meshmap`).
+- `server/standalone/meshfeed-proxy.js`: the dev/preview relay for
+  meshmap.net (wired in `server/standalone/vite.config.js`).
 - `src/layers/meshtastic/sampleNodes.js`: the fictional sample.
 - `src/layers/meshtastic/index.js`: the layer (draw sets, labels, card, row).
 - `src/app/layers/meshtastic.js`: application wiring (file picker, URL
   prompt, drop, remembered endpoint).
-- Tests: `src/layers/meshtastic/meshtastic.test.mjs`.
+- Tests: `src/layers/meshtastic/meshtastic.test.mjs` (with
+  `fixtures/meshmap-nodes.sample.json`: 50 real meshmap.net nodes from
+  29 December 2026, names replaced by `N01`…`N50`) and
+  `server/standalone/meshfeed-proxy.test.mjs`.
 
 Meshtastic® is a registered trademark of Meshtastic LLC; this layer is a
 community add-on and is not affiliated with or endorsed by the Meshtastic

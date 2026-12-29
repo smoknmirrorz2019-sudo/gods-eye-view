@@ -5984,5 +5984,18 @@
   "Meshtastic Mesh": "Meshtastic Mesh",
   "Could not read that file": "Не удалось прочитать файл",
   "Not an http(s) URL": "Это не URL http(s)",
-  "Mesh endpoint unavailable": "Источник сети недоступен"
+  "Mesh endpoint unavailable": "Источник сети недоступен",
+  "World live · meshmap.net": "Мир в реальном времени · meshmap.net",
+  "World feed unavailable; showing the last nodes": "Мировой поток недоступен; показаны последние узлы",
+  "World feed unavailable; is npm run dev running?": "Мировой поток недоступен; запущен ли npm run dev?",
+  "World live": "Мир онлайн",
+  "Nodes: {count}": "Узлов: {count}",
+  "Zoom in for links ({count} nodes in view)": "Приблизьте для связей ({count} узлов в кадре)",
+  "Node data: meshmap.net, from public Meshtastic MQTT. Online: heard in the last hour; heard today: in the last 24 hours. Positions are shown no finer than each node shares them.": "Данные узлов: meshmap.net, из публичного MQTT Meshtastic. В сети: слышен за последний час; слышен сегодня: за последние 24 часа. Позиции никогда не показываются точнее, чем их сообщает сам узел.",
+  "Heard today": "Слышен сегодня",
+  "Asia-Pacific": "Азиатско-Тихоокеанский регион",
+  "Role: {value}": "Роль: {value}",
+  "Battery: external power": "Батарея: внешнее питание",
+  "Battery: {value}%": "Батарея: {value}%",
+  "Position shown to {value}": "Позиция с точностью {value}"
 }

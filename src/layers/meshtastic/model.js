@@ -1,9 +1,10 @@
 import { msg } from '../../i18n/marker.js';
-import { MESH_STATUSES } from './records.js';
+import { MESH_STATUSES, precisionHalfCellM } from './records.js';
 
 /** Node colour by status (light, readable on both dark and light maps). */
 export const MESH_STATUS_COLORS = Object.freeze({
   online: '#7fb69a',
+  recent: '#e3c26b',
   deployed: '#7cc4ec',
   offline: '#ef8f7d',
   planned: '#b8c2cc',
@@ -12,6 +13,7 @@ export const MESH_STATUS_COLORS = Object.freeze({
 /** Legend labels, worded with `t()` where shown. */
 export const MESH_STATUS_LABELS = Object.freeze({
   online: msg('Online'),
+  recent: msg('Heard today'),
   deployed: msg('Deployed'),
   offline: msg('Offline'),
   planned: msg('Planned'),
@@ -33,6 +35,87 @@ export const MESH_RING_CHOICES_KM = Object.freeze([0.5, 1, 2]);
 export const DEFAULT_RING_KM = 1;
 /** Links are only drawn among this many linkable nodes (pairs grow as n²). */
 export const MAX_LINKED_NODES = 600;
+/**
+ * Above this many nodes in view, hop links, coverage rings and labels are
+ * left off (they are worked out again, for the nodes in view, once the
+ * camera settles on fewer).
+ */
+export const MESH_DETAIL_LIMIT = 500;
+
+/** Quick region jumps for the worldwide feed, degrees. */
+export const MESH_REGIONS = Object.freeze({
+  'north-america': Object.freeze({
+    label: msg('North America'),
+    rect: Object.freeze({ west: -168, south: 7, east: -52, north: 72 }),
+  }),
+  europe: Object.freeze({
+    label: msg('Europe'),
+    rect: Object.freeze({ west: -25, south: 34, east: 45, north: 71 }),
+  }),
+  'asia-pacific': Object.freeze({
+    label: msg('Asia-Pacific'),
+    rect: Object.freeze({ west: 65, south: -48, east: 180, north: 55 }),
+  }),
+  world: Object.freeze({
+    label: msg('World'),
+    rect: Object.freeze({ west: -180, south: -60, east: 180, north: 75 }),
+  }),
+});
+
+/** Whether a node lies in a degrees rectangle (one crossing 180° too). */
+export function inRect(record, rect) {
+  if (!rect) return true;
+  if (record.lat < rect.south || record.lat > rect.north) return false;
+  return rect.west <= rect.east
+    ? record.lon >= rect.west && record.lon <= rect.east
+    : record.lon >= rect.west || record.lon <= rect.east;
+}
+
+/**
+ * The densest part of the nodes: the `cellDeg` grid cell holding the most,
+ * padded by one cell on every side, as a degrees rectangle; null when empty.
+ * @param {object[]} records
+ */
+export function densestRect(records, cellDeg = 4) {
+  if (!records.length) return null;
+  const counts = new Map();
+  let best = null;
+  let bestCount = 0;
+  for (const r of records) {
+    const key = `${Math.floor(r.lon / cellDeg)},${Math.floor(r.lat / cellDeg)}`;
+    const n = (counts.get(key) || 0) + 1;
+    counts.set(key, n);
+    if (n > bestCount) {
+      bestCount = n;
+      best = key;
+    }
+  }
+  const [x, y] = best.split(',').map(Number);
+  return {
+    west: Math.max(-180, (x - 1) * cellDeg),
+    south: Math.max(-85, (y - 1) * cellDeg),
+    east: Math.min(180, (x + 2) * cellDeg),
+    north: Math.min(85, (y + 2) * cellDeg),
+  };
+}
+
+/** "±360 m", "±2.9 km": a precision's half-cell as text. */
+export function precisionText(bits) {
+  const m = precisionHalfCellM(bits);
+  if (!(m > 0)) return null;
+  if (m < 1000) return `±${Math.round(m / 10) * 10} m`;
+  return `±${m < 10_000 ? (Math.round(m / 100) / 10).toFixed(1) : Math.round(m / 1000)} km`;
+}
+
+/**
+ * Decimal places that never show a position finer than its precision cell
+ * (full precision, or none given: 4).
+ */
+export function positionDecimals(bits) {
+  if (!(bits >= 1 && bits < 32)) return 4;
+  const cellDeg = 2 ** (32 - bits) / 1e7;
+  return Math.max(0, Math.min(4, Math.floor(-Math.log10(cellDeg))));
+}
 
 const EARTH_RADIUS_M = 6_371_008.8;
 const rad = (deg) => (deg * Math.PI) / 180;
@@ -171,6 +254,13 @@ export function describeMeshNode(record, { t }) {
   ];
   if (record.hardware)
     details.push(t('Hardware: {value}', { value: record.hardware }));
+  if (record.role) details.push(t('Role: {value}', { value: record.role }));
+  if (Number.isFinite(record.batteryPct))
+    details.push(
+      record.batteryPct > 100
+        ? t('Battery: external power')
+        : t('Battery: {value}%', { value: String(record.batteryPct) }),
+    );
   if (record.cluster)
     details.push(t('Cluster: {value}', { value: record.cluster }));
   if (Number.isFinite(record.snr))
@@ -189,12 +279,15 @@ export function describeMeshNode(record, { t }) {
         value: `${new Date(record.lastSeen).toISOString().slice(0, 16).replace('T', ' ')} UTC`,
       }),
     );
+  const decimals = positionDecimals(record.precisionBits);
   details.push(
     t('Position: {lat}, {lon}', {
-      lat: record.lat.toFixed(4),
-      lon: record.lon.toFixed(4),
+      lat: record.lat.toFixed(decimals),
+      lon: record.lon.toFixed(decimals),
     }),
   );
+  const shared = precisionText(record.precisionBits);
+  if (shared) details.push(t('Position shown to {value}', { value: shared }));
   return { title, details };
 }
 

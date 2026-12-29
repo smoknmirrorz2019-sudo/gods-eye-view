@@ -5796,5 +5796,18 @@
   "Meshtastic Mesh": "Meshtastic Mesh",
   "Could not read that file": "לא ניתן לקרוא את הקובץ",
   "Not an http(s) URL": "זו אינה כתובת http(s)",
-  "Mesh endpoint unavailable": "נקודת הקצה של הרשת אינה זמינה"
+  "Mesh endpoint unavailable": "נקודת הקצה של הרשת אינה זמינה",
+  "World live · meshmap.net": "העולם בשידור חי · meshmap.net",
+  "World feed unavailable; showing the last nodes": "הפיד העולמי אינו זמין; מוצגים הצמתים האחרונים",
+  "World feed unavailable; is npm run dev running?": "הפיד העולמי אינו זמין; האם npm run dev פועל?",
+  "World live": "העולם בשידור חי",
+  "Nodes: {count}": "צמתים: {count}",
+  "Zoom in for links ({count} nodes in view)": "יש להתקרב כדי לראות קישורים ({count} צמתים בתצוגה)",
+  "Node data: meshmap.net, from public Meshtastic MQTT. Online: heard in the last hour; heard today: in the last 24 hours. Positions are shown no finer than each node shares them.": "נתוני צמתים: meshmap.net, מ־MQTT הציבורי של Meshtastic. מקוון: נשמע בשעה האחרונה; נשמע היום: ב־24 השעות האחרונות. מיקומים לעולם אינם מוצגים מדויק יותר ממה שכל צומת משתף.",
+  "Heard today": "נשמע היום",
+  "Asia-Pacific": "אסיה והאוקיינוס השקט",
+  "Role: {value}": "תפקיד: {value}",
+  "Battery: external power": "סוללה: מתח חיצוני",
+  "Battery: {value}%": "סוללה: {value}%",
+  "Position shown to {value}": "המיקום מוצג בדיוק של {value}"
 }

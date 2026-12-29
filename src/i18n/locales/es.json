@@ -5796,5 +5796,18 @@
   "Meshtastic Mesh": "Meshtastic Mesh",
   "Could not read that file": "No se pudo leer el archivo",
   "Not an http(s) URL": "No es una URL http(s)",
-  "Mesh endpoint unavailable": "Endpoint de la red no disponible"
+  "Mesh endpoint unavailable": "Endpoint de la red no disponible",
+  "World live · meshmap.net": "Mundo en vivo · meshmap.net",
+  "World feed unavailable; showing the last nodes": "Fuente mundial no disponible; se muestran los últimos nodos",
+  "World feed unavailable; is npm run dev running?": "Fuente mundial no disponible; ¿está en marcha npm run dev?",
+  "World live": "Mundo en vivo",
+  "Nodes: {count}": "Nodos: {count}",
+  "Zoom in for links ({count} nodes in view)": "Acerca para ver enlaces ({count} nodos a la vista)",
+  "Node data: meshmap.net, from public Meshtastic MQTT. Online: heard in the last hour; heard today: in the last 24 hours. Positions are shown no finer than each node shares them.": "Datos de nodos: meshmap.net, del MQTT público de Meshtastic. En línea: oído en la última hora; oído hoy: en las últimas 24 horas. Las posiciones nunca se muestran con más detalle del que comparte cada nodo.",
+  "Heard today": "Oído hoy",
+  "Asia-Pacific": "Asia-Pacífico",
+  "Role: {value}": "Función: {value}",
+  "Battery: external power": "Batería: alimentación externa",
+  "Battery: {value}%": "Batería: {value} %",
+  "Position shown to {value}": "Posición mostrada a {value}"
 }

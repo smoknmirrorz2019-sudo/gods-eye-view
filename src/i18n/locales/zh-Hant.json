@@ -5420,5 +5420,18 @@
   "Meshtastic Mesh": "Meshtastic Mesh",
   "Could not read that file": "無法讀取該文件",
   "Not an http(s) URL": "不是 http(s) URL",
-  "Mesh endpoint unavailable": "網狀網絡端點不可用"
+  "Mesh endpoint unavailable": "網狀網絡端點不可用",
+  "World live · meshmap.net": "全球實時 · meshmap.net",
+  "World feed unavailable; showing the last nodes": "全球數據源不可用；顯示最近一次的節點",
+  "World feed unavailable; is npm run dev running?": "全球數據源不可用；npm run dev 是否在運行？",
+  "World live": "全球實時",
+  "Nodes: {count}": "節點：{count}",
+  "Zoom in for links ({count} nodes in view)": "放大以查看鏈路（視圖中 {count} 個節點）",
+  "Node data: meshmap.net, from public Meshtastic MQTT. Online: heard in the last hour; heard today: in the last 24 hours. Positions are shown no finer than each node shares them.": "節點數據：meshmap.net，來自公共 Meshtastic MQTT。在線：過去 1 小時內收到；今日收到：過去 24 小時內。位置顯示精度絕不高於各節點自身共享的精度。",
+  "Heard today": "今日收到",
+  "Asia-Pacific": "亞太",
+  "Role: {value}": "角色：{value}",
+  "Battery: external power": "電池：外部供電",
+  "Battery: {value}%": "電池：{value}%",
+  "Position shown to {value}": "位置精度：{value}"
 }
